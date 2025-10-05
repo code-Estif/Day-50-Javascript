@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Productivity Dashboard</title>
+  <style>
+    :root {
+      --primary: #4cafef;
+      --bg-light: #f4f6f9;
+      --bg-dark: #1e1e1e;
+      --text-light: #222;
+      --text-dark: #f4f6f9;
+      --card-light: #fff;
+      --card-dark: #2a2a2a;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-light);
+      color: var(--text-light);
+      transition: background 0.4s, color 0.4s;
+    }
+
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    .container {
+      width: 420px;
+      background: var(--card-light);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 25px;
+      text-align: center;
+      transition: background 0.4s;
+    }
+
+    body.dark .container {
+      background: var(--card-dark);
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .date-time {
+      font-size: 0.9em;
+      margin-bottom: 15px;
+      opacity: 0.8;
+    }
+
+    input {
+      width: 75%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    button {
+      padding: 8px 12px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 5px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .task {
+      background: rgba(76, 175, 239, 0.08);
+      border-left: 4px solid var(--primary);
+      padding: 6px 10px;
+      margin-top: 8px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95em;
+    }
+
+    .remove {
+      color: crimson;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .quote {
+      margin-top: 20px;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--primary);
+      border: none;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .progress-bar {
+      margin-top: 15px;
+      height: 10px;
+      background: #ddd;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 10px;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle">🌙</button>
+  <div class="container">
+    <h2>🧠 Productivity Dashboard</h2>
+    <div class="date-time" id="dateTime"></div>
+
+    <input type="text" id="taskInput" placeholder="Add new task">
+    <button id="addBtn">Add</button>
+    <div class="progress-bar"><div class="progress" id="progress"></div></div>
+
+    <div id="taskList"></div>
+    <div class="quote" id="quote">Loading inspiration...</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
